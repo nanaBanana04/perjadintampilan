@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPK Perjalanan Dinas — DPMPTSP Kabupaten Banyuasin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #F1F5F9;
+    color: #0F172A;
+    height: 100vh;
+    overflow: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  input, select, textarea, button { font-family: inherit; }
+  #root { height: 100vh; }
+
+  /* Tweaks Panel */
+  .tweaks-panel {
+    position: fixed; bottom: 20px; right: 20px; z-index: 2000;
+    background: #fff; border: 1px solid #E2E8F0; border-radius: 14px;
+    width: 280px; box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    display: none;
+  }
+  .tweaks-panel.open { display: block; }
+  .tweaks-header {
+    padding: 14px 18px; border-bottom: 1px solid #E2E8F0;
+    font-size: 14px; font-weight: 700; color: #0F172A;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .tweaks-body { padding: 16px 18px; }
+  .tweak-row { margin-bottom: 14px; }
+  .tweak-label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .tweak-options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tweak-opt {
+    padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: 1.5px solid #E2E8F0; background: #F8FAFC; color: #64748B;
+    transition: all .15s;
+  }
+  .tweak-opt.active { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+</style>
+<template id="__bundler_thumbnail" data-bg-color="#1B3A6B">
+  <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sidebar -->
+    <rect width="160" height="560" fill="#1B3A6B"/>
+    <rect x="16" y="20" width="36" height="36" rx="8" fill="#1D4ED8"/>
+    <text x="34" y="43" text-anchor="middle" font-size="18" fill="white">🏛️</text>
+    <rect x="16" y="76" width="80" height="8" rx="4" fill="rgba(255,255,255,.5)"/>
+    <rect x="16" y="92" width="55" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
+    <rect x="12" y="120" width="136" height="32" rx="8" fill="#1D4ED8"/>
+    <rect x="12" y="160" width="136" height="28" rx="6" fill="rgba(255,255,255,.1)"/>
+    <rect x="12" y="196" width="136" height="28" rx="6" fill="rgba(255,255,255,.1)"/>
+    <rect x="12" y="232" width="136" height="28" rx="6" fill="rgba(255,255,255,.1)"/>
+    <rect x="12" y="268" width="136" height="28" rx="6" fill="rgba(255,255,255,.1)"/>
+    <!-- Main content -->
+    <rect x="160" width="640" height="560" fill="#F1F5F9"/>
+    <!-- Topbar -->
+    <rect x="160" width="640" height="52" fill="white"/>
+    <rect x="160" y="51" width="640" height="1" fill="#E2E8F0"/>
+    <!-- Stat cards -->
+    <rect x="176" y="72" width="136" height="80" rx="10" fill="white"/>
+    <rect x="328" y="72" width="136" height="80" rx="10" fill="white"/>
+    <rect x="480" y="72" width="136" height="80" rx="10" fill="white"/>
+    <rect x="632" y="72" width="136" height="80" rx="10" fill="white"/>
+    <rect x="192" y="86" width="60" height="8" rx="4" fill="#E2E8F0"/>
+    <text x="196" y="130" font-size="28" font-weight="bold" fill="#0F172A">7</text>
+    <rect x="344" y="86" width="60" height="8" rx="4" fill="#E2E8F0"/>
+    <text x="348" y="130" font-size="28" font-weight="bold" fill="#0F172A">2</text>
+    <!-- Table card -->
+    <rect x="176" y="168" width="440" height="220" rx="10" fill="white"/>
+    <rect x="176" y="168" width="440" height="36" rx="10" fill="white"/>
+    <rect x="192" y="182" width="100" height="8" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="204" width="440" height="1" fill="#F1F5F9"/>
+    <rect x="176" y="218" width="440" height="32" rx="0" fill="#F8FAFC"/>
+    <rect x="176" y="251" width="440" height="32" rx="0" fill="white"/>
+    <rect x="176" y="283" width="440" height="32" rx="0" fill="#F8FAFC"/>
+    <rect x="176" y="315" width="440" height="32" rx="0" fill="white"/>
+    <rect x="176" y="347" width="440" height="32" rx="0" fill="#F8FAFC"/>
+    <!-- Status chart -->
+    <rect x="632" y="168" width="136" height="220" rx="10" fill="white"/>
+    <rect x="648" y="184" width="70" height="8" rx="4" fill="#E2E8F0"/>
+    <rect x="648" y="208" width="104" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="648" y="208" width="60" height="8" rx="4" fill="#1D4ED8"/>
+    <rect x="648" y="228" width="104" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="648" y="228" width="40" height="8" rx="4" fill="#10B981"/>
+    <rect x="648" y="248" width="104" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="648" y="248" width="80" height="8" rx="4" fill="#F59E0B"/>
+  </svg>
+</template>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="js/data.js"></script>
+<script type="text/babel" src="js/ui.jsx"></script>
+<script type="text/babel" src="js/pages.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+// ── Sidebar nav config per role ──
+const NAV_CONFIG = {
+  'Admin': [
+    { key: 'dashboard', icon: '🏠', label: 'Dashboard' },
+    { key: 'pegawai',   icon: '👥', label: 'Data Pegawai' },
+    { key: 'pengajuan', icon: '📋', label: 'Pengajuan' },
+    { key: 'saw',       icon: '📊', label: 'Proses SAW' },
+    { key: 'laporan',   icon: '📄', label: 'Laporan (LPD)' },
+    { key: 'rekap',     icon: '📈', label: 'Rekap & Export' },
+  ],
+  'Pegawai': [
+    { key: 'dashboard', icon: '🏠', label: 'Dashboard' },
+    { key: 'pengajuan', icon: '📋', label: 'Pengajuan Saya' },
+    { key: 'laporan',   icon: '📄', label: 'Laporan (LPD)' },
+  ],
+  'Sekretaris Dinas': [
+    { key: 'dashboard', icon: '🏠', label: 'Dashboard' },
+    { key: 'pengajuan', icon: '📋', label: 'Semua Pengajuan' },
+    { key: 'validasi',  icon: '✅', label: 'Validasi Dokumen' },
+  ],
+  'Kepala Dinas': [
+    { key: 'dashboard', icon: '🏠', label: 'Dashboard' },
+    { key: 'saw',       icon: '📊', label: 'Hasil SAW' },
+    { key: 'approval',  icon: '🖊️', label: 'Approval' },
+    { key: 'rekap',     icon: '📈', label: 'Rekap' },
+  ],
+  'Bendahara': [
+    { key: 'dashboard', icon: '🏠', label: 'Dashboard' },
+    { key: 'rekap',     icon: '📈', label: 'Rekap Perjalanan' },
+    { key: 'laporan',   icon: '📄', label: 'Laporan (LPD)' },
+  ],
+};
+
+const ROLE_AVATARS = {
+  'Admin': { initials: 'AD', color: '#7C3AED' },
+  'Pegawai': { initials: 'PG', color: '#0891B2' },
+  'Sekretaris Dinas': { initials: 'SK', color: '#059669' },
+  'Kepala Dinas': { initials: 'KD', color: '#DC2626' },
+  'Bendahara': { initials: 'BD', color: '#D97706' },
+};
+
+const ROLE_NAMES = {
+  'Admin': 'Administrator',
+  'Pegawai': 'Hj. Siti Rahmawati, S.E.',
+  'Sekretaris Dinas': 'Dra. Hj. Mulyati, M.Si.',
+  'Kepala Dinas': 'H. Agus Salim, S.H., M.H.',
+  'Bendahara': 'Eko Prasetyo, S.E.',
+};
+
+// ── Themes ──
+const THEMES = {
+  'Formal Biru': {
+    sidebar: '#1B3A6B', sidebarHover: '#243F72', sidebarActive: '#1D4ED8',
+    accent: '#1D4ED8', accentLight: '#EFF6FF', topbar: '#fff'
+  },
+  'Modern Teal': {
+    sidebar: '#134E4A', sidebarHover: '#1A5C57', sidebarActive: '#0D9488',
+    accent: '#0D9488', accentLight: '#F0FDFA', topbar: '#fff'
+  },
+  'Slate Profesional': {
+    sidebar: '#1E293B', sidebarHover: '#263244', sidebarActive: '#3B82F6',
+    accent: '#3B82F6', accentLight: '#EFF6FF', topbar: '#fff'
+  },
+};
+
+// ── Sidebar ──
+function Sidebar({ role, page, onNavigate, theme }) {
+  const nav = NAV_CONFIG[role] || NAV_CONFIG['Admin'];
+  const T = theme;
+  const badges = {
+    validasi: window.AppPengajuan?.filter?.(p => p.status === 'Draft').length || 0,
+    approval: window.AppPengajuan?.filter?.(p => p.status === 'Diproses').length || 0,
+  };
+
+  return (
+    <div style={{
+      width: 240, background: T.sidebar, display: 'flex', flexDirection: 'column',
+      height: '100vh', flexShrink: 0, position: 'relative', zIndex: 10
+    }}>
+      {/* Logo */}
+      <div style={{ padding: '20px 20px 16px', borderBottom: '1px solid rgba(255,255,255,.1)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{
+            width: 38, height: 38, borderRadius: 10, background: T.accent,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 18, flexShrink: 0
+          }}>🏛️</div>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: '#fff', lineHeight: 1.2 }}>DPMPTSP</div>
+            <div style={{ fontSize: 9, color: 'rgba(255,255,255,.6)', lineHeight: 1.3 }}>Kab. Banyuasin</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 12, fontSize: 10, color: 'rgba(255,255,255,.5)', fontWeight: 500, lineHeight: 1.4 }}>
+          SPK Perjalanan Dinas
+        </div>
+      </div>
+
+      {/* Nav */}
+      <nav style={{ flex: 1, padding: '12px 12px', overflowY: 'auto' }}>
+        {nav.map(item => {
+          const active = page === item.key;
+          const badge = badges[item.key];
+          return (
+            <div key={item.key}
+              onClick={() => onNavigate(item.key)}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '10px 12px', borderRadius: 10, cursor: 'pointer',
+                marginBottom: 2, transition: 'all .15s',
+                background: active ? T.sidebarActive : 'transparent',
+                color: active ? '#fff' : 'rgba(255,255,255,.7)',
+              }}
+              onMouseEnter={e => { if (!active) e.currentTarget.style.background = T.sidebarHover; }}
+              onMouseLeave={e => { if (!active) e.currentTarget.style.background = 'transparent'; }}
+            >
+              <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{item.icon}</span>
+              <span style={{ fontSize: 13, fontWeight: active ? 700 : 500, flex: 1 }}>{item.label}</span>
+              {badge > 0 && (
+                <span style={{ background: '#EF4444', color: '#fff', fontSize: 10, fontWeight: 700, padding: '1px 7px', borderRadius: 10 }}>
+                  {badge}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      {/* Bottom info */}
+      <div style={{ padding: '12px 16px', borderTop: '1px solid rgba(255,255,255,.1)', fontSize: 10, color: 'rgba(255,255,255,.4)' }}>
+        Tahun Anggaran 2025
+      </div>
+    </div>
+  );
+}
+
+// ── Topbar ──
+function Topbar({ role, onRoleChange, notifs, page, theme }) {
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [roleOpen, setRoleOpen] = useState(false);
+  const T = theme;
+  const av = ROLE_AVATARS[role];
+  const unread = notifs.filter(n => !n.read).length;
+  const breadcrumbs = {
+    dashboard: 'Dashboard', pengajuan: 'Pengajuan Perjalanan Dinas',
+    validasi: 'Validasi Dokumen', saw: 'Proses SAW',
+    approval: 'Approval Kepala Dinas', laporan: 'Laporan Perjalanan Dinas',
+    pegawai: 'Data Pegawai', rekap: 'Rekap & Export'
+  };
+
+  return (
+    <div style={{
+      height: 60, background: T.topbar, borderBottom: '1px solid #E2E8F0',
+      display: 'flex', alignItems: 'center', padding: '0 24px',
+      gap: 12, flexShrink: 0, boxShadow: '0 1px 3px rgba(0,0,0,.05)'
+    }}>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontSize: 11, color: '#94A3B8' }}>
+          DPMPTSP Banyuasin / <span style={{ color: T.accent, fontWeight: 600 }}>{breadcrumbs[page] || page}</span>
+        </div>
+      </div>
+
+      {/* Notif */}
+      <div style={{ position: 'relative' }}>
+        <button onClick={() => { setNotifOpen(!notifOpen); setRoleOpen(false); }} style={{
+          background: 'none', border: 'none', cursor: 'pointer',
+          width: 36, height: 36, borderRadius: 8, background: '#F8FAFC',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, position: 'relative'
+        }}>
+          🔔
+          {unread > 0 && <span style={{
+            position: 'absolute', top: 4, right: 4, width: 8, height: 8,
+            background: '#EF4444', borderRadius: '50%', border: '2px solid #fff'
+          }} />}
+        </button>
+        {notifOpen && (
+          <div style={{
+            position: 'absolute', right: 0, top: 44, width: 320,
+            background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12,
+            boxShadow: '0 8px 32px rgba(0,0,0,.12)', zIndex: 100, overflow: 'hidden'
+          }}>
+            <div style={{ padding: '14px 16px', borderBottom: '1px solid #F1F5F9', fontWeight: 700, fontSize: 13 }}>
+              Notifikasi
+            </div>
+            {notifs.map(n => (
+              <div key={n.id} style={{
+                padding: '12px 16px', borderBottom: '1px solid #F8FAFC', fontSize: 12,
+                background: n.read ? '#fff' : '#EFF6FF',
+                display: 'flex', gap: 10, alignItems: 'flex-start'
+              }}>
+                <span style={{ color: n.read ? '#94A3B8' : T.accent, flexShrink: 0 }}>●</span>
+                <div>
+                  <div style={{ color: '#0F172A' }}>{n.pesan}</div>
+                  <div style={{ color: '#94A3B8', marginTop: 2 }}>{n.waktu}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Role switcher */}
+      <div style={{ position: 'relative' }}>
+        <div onClick={() => { setRoleOpen(!roleOpen); setNotifOpen(false); }} style={{
+          display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer',
+          padding: '6px 12px', borderRadius: 10, border: '1px solid #E2E8F0',
+          background: '#F8FAFC', transition: 'all .15s'
+        }}>
+          <div style={{
+            width: 30, height: 30, borderRadius: 8, background: av.color,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 11, fontWeight: 800, color: '#fff'
+          }}>{av.initials}</div>
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#0F172A' }}>{ROLE_NAMES[role]}</div>
+            <div style={{ fontSize: 10, color: '#64748B' }}>{role}</div>
+          </div>
+          <span style={{ fontSize: 10, color: '#94A3B8' }}>▾</span>
+        </div>
+        {roleOpen && (
+          <div style={{
+            position: 'absolute', right: 0, top: 50, width: 220,
+            background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12,
+            boxShadow: '0 8px 32px rgba(0,0,0,.12)', zIndex: 100, overflow: 'hidden'
+          }}>
+            <div style={{ padding: '10px 14px', fontSize: 11, color: '#94A3B8', fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>
+              GANTI PERAN
+            </div>
+            {Object.keys(NAV_CONFIG).map(r => (
+              <div key={r} onClick={() => { onRoleChange(r); setRoleOpen(false); }} style={{
+                padding: '10px 14px', cursor: 'pointer', fontSize: 13,
+                display: 'flex', alignItems: 'center', gap: 10,
+                background: role === r ? '#EFF6FF' : '#fff', color: role === r ? T.accent : '#0F172A',
+                fontWeight: role === r ? 700 : 400, transition: 'background .1s'
+              }}
+              onMouseEnter={e => { if (role !== r) e.currentTarget.style.background = '#F8FAFC'; }}
+              onMouseLeave={e => { if (role !== r) e.currentTarget.style.background = '#fff'; }}
+              >
+                <div style={{ width: 28, height: 28, borderRadius: 6, background: ROLE_AVATARS[r].color, color: '#fff', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {ROLE_AVATARS[r].initials}
+                </div>
+                <div>
+                  <div>{r}</div>
+                  <div style={{ fontSize: 10, color: '#94A3B8', fontWeight: 400 }}>{ROLE_NAMES[r]}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Root App ──
+function App() {
+  const saved = JSON.parse(localStorage.getItem('spk_state') || '{}');
+  const [role, setRole] = useState(saved.role || 'Admin');
+  const [page, setPage] = useState(saved.page || 'dashboard');
+  const [pengajuan, setPengajuan] = useState(window.AppPengajuan);
+  const [laporan, setLaporan] = useState(window.AppLaporan);
+  const [notifs] = useState(window.AppNotif);
+  const [themeName, setThemeName] = useState(saved.theme || 'Formal Biru');
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [density, setDensity] = useState(saved.density || 'Normal');
+
+  const theme = THEMES[themeName];
+
+  // Persist state
+  useEffect(() => {
+    localStorage.setItem('spk_state', JSON.stringify({ role, page, theme: themeName, density }));
+  }, [role, page, themeName, density]);
+
+  // Tweaks toggle via postMessage
+  useEffect(() => {
+    window.addEventListener('message', e => {
+      if (e.data?.type === '__activate_edit_mode') setTweaksOpen(true);
+      if (e.data?.type === '__deactivate_edit_mode') setTweaksOpen(false);
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  }, []);
+
+  function handleRoleChange(r) {
+    setRole(r);
+    setPage('dashboard');
+  }
+
+  function handleNavigate(p) {
+    setPage(p);
+  }
+
+  // Content density
+  const contentPad = density === 'Kompak' ? '16px 20px' : density === 'Luas' ? '32px 36px' : '24px 28px';
+
+  function renderPage() {
+    const props = { role, pengajuan, setPengajuan, laporan, setLaporan, onNavigate: handleNavigate };
+    switch (page) {
+      case 'dashboard': return <PageDashboard {...props} />;
+      case 'pengajuan': return <PagePengajuan {...props} />;
+      case 'validasi':  return <PageValidasi {...props} />;
+      case 'saw':       return <PageSAW {...props} />;
+      case 'approval':  return <PageApproval {...props} />;
+      case 'laporan':   return <PageLaporan {...props} />;
+      case 'pegawai':   return <PagePegawai />;
+      case 'rekap':     return <PageRekap {...props} />;
+      default: return <PageDashboard {...props} />;
+    }
+  }
+
+  return (
+    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+      <Sidebar role={role} page={page} onNavigate={handleNavigate} theme={theme} />
+
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
+        <Topbar role={role} onRoleChange={handleRoleChange} notifs={notifs} page={page} theme={theme} />
+        <main style={{ flex: 1, overflowY: 'auto', padding: contentPad }}>
+          {renderPage()}
+        </main>
+      </div>
+
+      {/* Tweaks Panel */}
+      <div className={`tweaks-panel ${tweaksOpen ? 'open' : ''}`}>
+        <div className="tweaks-header">
+          <span>⚙️ Tweaks</span>
+          <button onClick={() => setTweaksOpen(false)} style={{ background:'none',border:'none',cursor:'pointer',fontSize:14,color:'#94A3B8' }}>✕</button>
+        </div>
+        <div className="tweaks-body">
+          <div className="tweak-row">
+            <div className="tweak-label">Tema Warna</div>
+            <div className="tweak-options">
+              {Object.keys(THEMES).map(t => (
+                <div key={t} className={`tweak-opt ${themeName===t?'active':''}`}
+                  onClick={() => { setThemeName(t); window.parent.postMessage({type:'__edit_mode_set_keys',edits:{theme:t}},'*'); }}>
+                  {t}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="tweak-row">
+            <div className="tweak-label">Kepadatan Konten</div>
+            <div className="tweak-options">
+              {['Kompak','Normal','Luas'].map(d => (
+                <div key={d} className={`tweak-opt ${density===d?'active':''}`}
+                  onClick={() => { setDensity(d); window.parent.postMessage({type:'__edit_mode_set_keys',edits:{density:d}},'*'); }}>
+                  {d}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="tweak-row">
+            <div className="tweak-label">Peran Pengguna</div>
+            <div className="tweak-options" style={{ flexDirection: 'column', gap: 4 }}>
+              {Object.keys(NAV_CONFIG).map(r => (
+                <div key={r} className={`tweak-opt ${role===r?'active':''}`} style={{ width: '100%' }}
+                  onClick={() => handleRoleChange(r)}>
+                  {ROLE_AVATARS[r].initials} {r}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
